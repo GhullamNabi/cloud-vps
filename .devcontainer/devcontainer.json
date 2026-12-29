@@ -4,7 +4,9 @@
   "features": {
     "ghcr.io/devcontainers/features/desktop-lite:1": {}
   },
-  "forwardPorts": [6080],
+  "forwardPorts": [6080, 3389],
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y xrdp && echo 'startfluxbox' > ~/.xsession",
+  "postStartCommand": "sudo service xrdp start",
   "hostRequirements": {
     "cpus": 4
   }
